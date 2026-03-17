@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch-a-sketch</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Etch-a-Sketch</h1>
+
+<button id="gridSizeBtn">Change Grid Size</button>
+
+    <div id="container"></div>
+
+    <div class="button-container">
+        <button id="blackBtn">Black Pen</button>
+        <button id="randomBtn">Random Colors</button>
+        <button id="eraserBtn">Eraser</button>
+        <button id="resetBtn">Reset Grid</button>
+    </div>
+
+    <script>
+
+const container = document.getElementById('container');
+const gridSizeBtn = document.getElementById('gridSizeBtn');
+
+const containerWidth = 480
+container.style.width = containerWidth + 'px';
+container.style.height = containerWidth +'px';
+
+let currentMode = 'black';
+let currentGridSize = 16;
+
+function createGrid(size) {
+    container.innerHTML = '';
+    const squareSize = containerWidth / size;
+    const totalSquares = size * size;
+    for (let i=0; i < totalSquares; i++) {
+        const square = document.createElement('div');
+        square.classList.add('square');
+
+        square.style.width = squareSize + 'px';
+        square.style.height= squareSize + 'px';
+    
+
+
+    square.addEventListener('mouseenter', () => {
+        if (currentMode === 'black') {
+            square.style.backgroundColor = '#333';
+        } else if (currentMode === 'random') {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        } else if (currentMode === 'eraser') {
+            square.style.backgroundColor = '#f0f0f0';
+        }
+    });
+    container.appendChild(square);
+}
+
+currentGridSize = size;
+}
+
+function changeGridSize() {
+    let newSize = prompt('Enter number of squares per side (max 100):', currentGridSize);
+
+    newSize = parseInt(newSize);
+
+    if (isNaN(newSize) || newSize < 1) {
+        alert('Please enter a valid number greater than 0.');
+        return;
+    }
+
+    if (newSize > 100) {
+        alert('Maximum grid size is 100, setting to 100.');
+        newSize = 100;
+    }
+
+    createGrid(newSize);
+}
+  createGrid(16);
+
+  gridSizeBtn.addEventListener('click', changeGridSize);
+
+
+
+document.getElementById('blackBtn').addEventListener('click', () => {
+    currentMode = 'black';
+});
+
+document.getElementById('randomBtn').addEventListener('click', () => {
+    currentMode = 'random';
+});
+
+document.getElementById('eraserBtn').addEventListener('click', () => {
+    currentMode = 'eraser';
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    const squares = document.querySelectorAll('.square');
+    squares.forEach(square => {
+        square.style.backgroundColor = '#f0f0f0';
+    });
+});
+
+    </script>
+</body>
+</html>
